@@ -1,95 +1,88 @@
+<div dir="rtl">
+
 # SecureCode Studio
 
-![screenshot](docs/screenshot.png)
+</div>
+
+# SecureCode Studio
+
+> **تمارين عملية في الأمن السيبراني وحماية البيانات، بالعربي والإنجليزي.**
+>
+> Hands-on secure coding and data privacy exercises, in Arabic and English.
+
+<div dir="rtl">
+
+## عن المشروع
+
+منصة تمارين لكورس Secure Coding & Data Privacy: ٤ أيام و٣١ تمرين و١١٣ خطوة، من تحليل السبب الجذري لثغرة لحد تصميم API آمن وسياسة وصول وموافقة على البيانات. المتدرب بيشتغل في المتصفح ويتقدّم خطوة بخطوة، ولوحة المدرّب بتتابع التقدم والحضور والتقييم وتصدّر CSV. موجّهة للمدرّبين والشركات اللي بتدرّب فرق تطوير.
+
+</div>
+
+## About
+
+An exercise platform for a Secure Coding & Data Privacy course: four days, 31 exercises and 113 steps, from root-cause analysis of a vulnerability to designing a safe API and an access and privacy policy. Trainees work in the browser step by step, and the trainer panel tracks progress, attendance, scoring and CSV export. Built for trainers and companies training development teams.
+
+<div dir="rtl">
+
+## لقطات من التطبيق
+
+</div>
+
+<table>
+<tr><td align="center"><img src="docs/screenshots/01-overview.png" width="440" alt="Overview and tracks"><br><sub>نظرة عامة والمسارات · Overview and tracks</sub></td><td align="center"><img src="docs/screenshots/02-exercise.png" width="440" alt="Root cause exercise"><br><sub>تمرين تحليل السبب الجذري · Root cause exercise</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/03-owasp.png" width="440" alt="OWASP Top 10 exercise"><br><sub>تمرين OWASP Top 10 · OWASP Top 10 exercise</sub></td><td align="center"><img src="docs/screenshots/04-idor.png" width="440" alt="IDOR exercise"><br><sub>تمرين IDOR · IDOR exercise</sub></td></tr>
+<tr><td align="center"><img src="docs/screenshots/05-quiz.png" width="440" alt="Day 1 checkpoint"><br><sub>اختبار اليوم الأول · Day 1 checkpoint</sub></td><td align="center"><img src="docs/screenshots/06-mobile.png" width="440" alt="Mobile view"><br><sub>على الموبايل · Mobile view</sub></td></tr>
+</table>
+
+<div dir="rtl">
+
+## المزايا
+
+- ٣١ تمرين و١١٣ خطوة مرتبة على أربعة أيام
+- أنواع تمارين متنوعة: تصنيف، تحليل كود، كتابة نتيجة، اختبارات قصيرة
+- تقدم محفوظ محليًا في المتصفح
+- لوحة مدرّب: تسجيل متدربين، تقدم، تقييم، حضور، تصدير CSV
+- يعمل بدون سيرفر من ملف واحد، أو مع سيرفر لإدارة الصف
+- عربي/إنجليزي
+
+</div>
+
+## Features
+
+- 31 exercises and 113 steps across four days
+- Mixed exercise types: sorting, code review, written findings, short quizzes
+- Progress saved locally in the browser
+- Trainer panel: trainee registration, progress, scoring, attendance, CSV export
+- Runs serverless from a single page, or with a server for class management
+- Arabic/English
+
+<div dir="rtl">
+
+## التشغيل
+
+</div>
+
+```bash
+node server.js          # http://localhost:4000
+# or open public/index.html directly for solo practice
+```
+
+<div dir="rtl">
+
+فتح `public/index.html` مباشرة بيدي التمارين كلها بدون تسجيل.
+
+</div>
+
+Opening `public/index.html` directly gives all exercises with no sign-in.
+
+## Tech stack
+
+Node.js, HTML/CSS/JavaScript, JSON storage
 
 ---
 
-## العربية
+<div dir="rtl">
 
-### ما هو المشروع
+الملفات التنفيذية الجاهزة (APK / HTML مبني / ZIP) تُطلب من صاحب المشروع.
 
-منصة تمارين عملية لكورس Secure Coding & Data Privacy: مسارات مرتبة على أيام، خطوات يتنفذها المتدرب في المتصفح، ولوحة مدرّب فيها تسجيل المتدربين ومتابعة التقدم والتقييم والحضور وتصدير CSV.
-
-الصورة اللي فوق من التشغيل الفعلي: لوحة المدرّب بعد إنشاء حساب المدرب، وفيها المسار الكامل (113 خطوة) وأبواب اليوم الأول والثاني.
-
-### اللي بيعمل
-
-- مسار تمارين مقسّم على أيام: اليوم الأول (الأساسيات وتحقّق المدخلات) واليوم الثاني (المصادقة والتصريح ومراجعة الكود)، بإجمالي 113 خطوة ظاهرة في اللوحة.
-- تسجيل ذاتي للمتدربين من عنوان السيرفر، أو إضافة متدرب يدويًا من لوحة المدرّب.
-- لوحة مدرّب: لوحة تسجيل، مصفوفة تقدم، تقييم، حضور، تحديث تلقائي كل 5 ثوانٍ، وتصدير CSV.
-- النتائج بتتحقق في متصفح المتدرب، واللوحة بتوضح إنها مؤشر ويحتاج مراجعة الإجابات المكتوبة.
-- أول تشغيل بيعمل حساب المدرّب مرة واحدة (اسم المستخدم `trainer`).
-
-### التشغيل
-
-```bash
-node server.js             # ثم افتح http://localhost:4000
-PORT=4100 node server.js
-```
-
-أول فتح: اكتب اسمك وكلمة سر (6 حروف أو أكتر) لإنشاء حساب المدرّب.
-
-### اللي اتجرّب واللي ما اتجرّبش
-
-اتجرّب هنا في 12 ديسمبر 2026 على Node 22.24 لينكس:
-
-- تشغيل السيرفر على بورت 4000، وإنشاء حساب المدرّب من الواجهة، وفتح لوحة المدرّب. الصورة فوق من الجلسة دي.
-
-ما اتجرّبش:
-
-- مافيش متدربين حقيقيين، ولا تنفيذ لخطوات التمارين ولا تصدير CSV.
-- ما اتجرّبش على شبكة صف حقيقية ولا على موبايل.
-- المحتوى تعليمي، وما اتراجعش مع منهج خارجي في الجلسة دي.
-
-### الملفات الجاهزة على Drive
-
-Packaged builds and binaries are available from the project owner.
-
-- `securecode-studio-server-v1.zip` نسخة السيرفر
-- `securecode-studio.html` نسخة ملف واحد
-
----
-
-## English
-
-### What this is
-
-A hands-on exercise platform for a Secure Coding and Data Privacy course: day-by-day tracks, steps the trainee completes in the browser, and a trainer panel with registration, progress tracking, evaluation, attendance and CSV export.
-
-The image above is a real run: the trainer panel after creating the trainer account, showing the full track (113 steps) and the Day 1 and Day 2 sections.
-
-### What works
-
-- An exercise track split by day: Day 1 (foundations and input validation) and Day 2 (authentication, authorization and code review), 113 steps shown in the panel.
-- Trainee self-registration from the server address, or manual add from the trainer panel.
-- Trainer panel: registration board, progress matrix, evaluate, attendance, a refresh every 5 seconds, and CSV export.
-- Results are checked in the trainee's browser, and the panel says they are a guide and that written answers need review.
-- The first start creates the trainer account once (username `trainer`).
-
-### How to run
-
-```bash
-node server.js             # then open http://localhost:4000
-PORT=4100 node server.js
-```
-
-First open: enter a name and a password (6 characters or more) to create the trainer account.
-
-### What was tested and what was not
-
-Tested here on December 12, 2026, on Node 22.24 on Linux:
-
-- Ran the server on port 4000, created the trainer account through the interface, and opened the trainer panel. The image above is that session.
-
-Not tested:
-
-- No real trainees, no exercise step was executed end to end, and the CSV export was not exercised.
-- Not tested on a real classroom network or on a phone.
-- The content is teaching material and was not reviewed against an external curriculum in this session.
-
-### Files on Drive
-
-Packaged builds and binaries are available from the project owner.
-
-- `securecode-studio-server-v1.zip`: the server build
-- `securecode-studio.html`: the single-file build
+</div>
