@@ -43,7 +43,7 @@ PORT=4100 node server.js
 
 ### الملفات الجاهزة على Drive
 
-https://drive.google.com/drive/folders/1DqOZV-EyVgBiekDjevxoC3cQJe6Dfrup
+Packaged builds and binaries are available from the project owner.
 
 - `securecode-studio-server-v1.zip` نسخة السيرفر
 - `securecode-studio.html` نسخة ملف واحد
@@ -89,7 +89,7 @@ Not tested:
 
 ### Files on Drive
 
-https://drive.google.com/drive/folders/1DqOZV-EyVgBiekDjevxoC3cQJe6Dfrup
+Packaged builds and binaries are available from the project owner.
 
 - `securecode-studio-server-v1.zip`: the server build
 - `securecode-studio.html`: the single-file build
