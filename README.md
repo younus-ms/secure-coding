@@ -14,13 +14,13 @@
 
 ## عن المشروع
 
-منصة تمارين لكورس Secure Coding & Data Privacy: ٤ أيام و٣١ تمرين و١١٣ خطوة، من تحليل السبب الجذري لثغرة لحد تصميم API آمن وسياسة وصول وموافقة على البيانات. المتدرب بيشتغل في المتصفح ويتقدّم خطوة بخطوة، ولوحة المدرّب بتتابع التقدم والحضور والتقييم وتصدّر CSV. موجّهة للمدرّبين والشركات اللي بتدرّب فرق تطوير.
+منصة تمارين لكورس Secure Coding & Data Privacy: ٤ أيام و٤١ تمرين و١٥٣ خطوة، من تحليل السبب الجذري لثغرة لحد تصميم API آمن وسياسة وصول وموافقة على البيانات. المتدرب بيشتغل في المتصفح ويتقدّم خطوة بخطوة، ولوحة المدرّب بتتابع التقدم والحضور والتقييم وتصدّر CSV. موجّهة للمدرّبين والشركات اللي بتدرّب فرق تطوير.
 
 </div>
 
 ## About
 
-An exercise platform for a Secure Coding & Data Privacy course: four days, 31 exercises and 113 steps, from root-cause analysis of a vulnerability to designing a safe API and an access and privacy policy. Trainees work in the browser step by step, and the trainer panel tracks progress, attendance, scoring and CSV export. Built for trainers and companies training development teams.
+An exercise platform for a Secure Coding & Data Privacy course: four days, 41 exercises and 153 steps, from root-cause analysis of a vulnerability to designing a safe API and an access and privacy policy. Trainees work in the browser step by step, and the trainer panel tracks progress, attendance, scoring and CSV export. Built for trainers and companies training development teams.
 
 <div dir="rtl">
 
@@ -38,7 +38,7 @@ An exercise platform for a Secure Coding & Data Privacy course: four days, 31 ex
 
 ## المزايا
 
-- ٣١ تمرين و١١٣ خطوة مرتبة على أربعة أيام
+- ٤١ تمرين و١٥٣ خطوة: ٣١ تمرين على الأيام الأربعة + ١٠ معامل فردية (Individual Labs) بمحاكي تنفيذ داخل المتصفح
 - أنواع تمارين متنوعة: تصنيف، تحليل كود، كتابة نتيجة، اختبارات قصيرة
 - تقدم محفوظ محليًا في المتصفح
 - لوحة مدرّب: تسجيل متدربين، تقدم، تقييم، حضور، تصدير CSV
@@ -49,7 +49,7 @@ An exercise platform for a Secure Coding & Data Privacy course: four days, 31 ex
 
 ## Features
 
-- 31 exercises and 113 steps across four days
+- 41 exercises and 153 steps: 31 across the four days plus 10 Individual Labs with an in-browser execution simulator
 - Mixed exercise types: sorting, code review, written findings, short quizzes
 - Progress saved locally in the browser
 - Trainer panel: trainee registration, progress, scoring, attendance, CSV export
@@ -79,11 +79,11 @@ Opening `public/index.html` directly gives all exercises with no sign-in.
 
 <div dir="rtl">
 
-`standalone/securecode-studio-standalone-1.0.1.html` ملف واحد فيه التمارين كلها (٣١ تمرين و١١٣ خطوة)، نفس تمارين نسخة السيرفر. نزّله وافتحه في المتصفح على طول: مفيش حساب، مفيش تسجيل، ومفيش سيرفر — كل حاجة بتشتغل جوه الصفحة، وتقدم المتدرب بيتحفظ في المتصفح، وزرار «Export my answers» بيصدّر إجاباته.
+`standalone/securecode-studio-standalone-1.0.2.html` ملف واحد فيه التمارين كلها (٤١ تمرين و١٥٣ خطوة)، نفس تمارين نسخة السيرفر. نزّله وافتحه في المتصفح على طول: مفيش حساب، مفيش تسجيل، ومفيش سيرفر — كل حاجة بتشتغل جوه الصفحة، وتقدم المتدرب بيتحفظ في المتصفح، وزرار «Export my answers» بيصدّر إجاباته.
 
 </div>
 
-`standalone/securecode-studio-standalone-1.0.1.html` is one file holding every exercise (31 exercises, 113 steps) — the same exercises as the server build. Download it and open it in a browser: no account, no registration and no server; everything runs inside the page, progress is saved in the browser, and "Export my answers" exports the trainee's answers.
+`standalone/securecode-studio-standalone-1.0.2.html` is one file holding every exercise (41 exercises, 153 steps) — the same exercises as the server build. Download it and open it in a browser: no account, no registration and no server; everything runs inside the page, progress is saved in the browser, and "Export my answers" exports the trainee's answers.
 
 <div dir="rtl">
 
@@ -92,6 +92,19 @@ Opening `public/index.html` directly gives all exercises with no sign-in.
 </div>
 
 **How to open:** download the file (`Download raw file`), then double-click it or drag it into a browser window. It can go on a USB stick or be copied to each trainee's machine. For trainee registration and the trainer panel, use the server build.
+
+<div dir="rtl">
+
+## المعامل الفردية (Individual Labs)
+
+قسم إضافي فيه ١٠ معامل فردية (L1–L10): المتدرب بيهاجم تطبيق ضعيف من كونسول جوه الصفحة، بعدين يصلح الكود في محرر، والمحاكي بيجرب على كوده هجمات وطلبات عادية ويقول عدّى ولا لا. المواضيع: SQL Injection، XSS، IDOR، تخزين كلمات المرور، Brute Force، صيد الأسرار، Path Traversal، إخفاء بيانات البطاقات، Mass Assignment، وتسريب البيانات في اللوجات. المحاكي نموذج تعليمي صغير، مش أدوات حقيقية.
+
+</div>
+
+## Individual Labs
+
+Ten solo labs (L1–L10): the trainee attacks a deliberately weak target from a console inside the page, then fixes the code in an editor, and the simulator fires a set of attacks and normal requests at their code. Topics: SQL injection, XSS, IDOR, password storage, brute force, secrets hunt, path traversal, card masking, mass assignment, and PII in logs. The simulators are small teaching models, not real tools.
+
 
 <div dir="rtl">
 
