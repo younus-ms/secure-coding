@@ -1,0 +1,67 @@
+SecureCode Studio — نسخة الخادم / Server build
+الإصدار / Version: 1.0.1
+=====================================================
+
+التشغيل / Run:
+  1) ثبّت Node.js 18 أو أحدث (لا حزم إضافية مطلوبة) / Install Node.js 18+ (no extra packages needed)
+  2) من هذا المجلد / From this folder:
+       node server.js
+  3) افتح المتصفح على / Open your browser at:
+       http://localhost:4000
+     لتغيير المنفذ / To change the port:
+       PORT=9000 node server.js
+
+
+حساب المدرب / The trainer account
+----------------------------------
+- لا يوجد حساب مدرب جاهز في هذا الإصدار. أول مرة تفتح العنوان من نفس الجهاز
+  بتظهر شاشة «Create the trainer account». اسم المستخدم دايمًا trainer.
+  / No trainer account is shipped. The first visit on this computer shows
+  "Create the trainer account". The username is always trainer.
+
+- الحساب يتعمل من جهاز السيرفر نفسه فقط، فمتدرب على نفس الشبكة ما يقدرش
+  يحجزه قبلك. لو عايز تعمله من جهاز تاني:
+    ALLOW_REMOTE_SETUP=1 node server.js
+  / The account can only be created from the machine running the server, so a
+  trainee on the network cannot claim it first. To allow another machine:
+  ALLOW_REMOTE_SETUP=1 node server.js
+
+- نسيت كلمة السر؟ أوقف السيرفر (Ctrl+C) وبعدين:
+    node reset-trainer.js
+  شغّل السيرفر تاني واعمل الحساب من جديد. المتدربين وبياناتهم ما بتتأثرش.
+  / Forgot the password? Stop the server (Ctrl+C), run: node reset-trainer.js
+  then start the server and create the account again. Trainee data is untouched.
+
+- لتغيير كلمة السر وإنت داخل: زر «Change password» في الشريط الجانبي
+  (بيطلب كلمة السر الحالية).
+  / While signed in, use the "Change password" button in the sidebar
+  (it asks for the current password).
+
+
+بياناتك / Your data
+-------------------
+- كل حاجة في data/db.json: الحسابات، هاشات كلمات السر، وجلسات الدخول.
+  / Everything lives in data/db.json: accounts, password hashes, login sessions.
+
+- ما تشاركش data/db.json مع حد ولا تحطه في مجلد مشترك أو تبعته مع نسخة من
+  البرنامج. اللي معاه الملف يقدر يدخل كمدرب من غير كلمة سر.
+  / Do not share data/db.json or ship it with a copy of the build. Anyone who
+  has that file can sign in as the trainer without a password.
+
+- خد نسخة احتياطية من data/db.json قبل أي تحديث.
+  / Back up data/db.json before updating.
+
+- السيرفر بيشتغل على HTTP عادي. على شبكة مش موثوقة، شغّله على جهازك أو
+  حطّه ورا HTTPS.
+  / The server speaks plain HTTP. On an untrusted network, run it on your own
+  machine or put it behind HTTPS.
+
+
+النسخ / Builds
+--------------
+- هذا المجلد (سيرفر): تسجيل المتدربين + لوحة المدرّب.
+  / This folder (server): trainee registration + trainer panel.
+
+- public/index.html لو فتحته لوحده، وتطبيق APK: تمارين بس — مفيش حساب ولا
+  تسجيل ولا لوحة مدرّب. / Opening public/index.html directly, and the APK, give
+  the exercises only: no account, no registration, no trainer panel.
