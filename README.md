@@ -75,6 +75,24 @@ node server.js          # http://localhost:4000
 
 Opening `public/index.html` directly gives all exercises with no sign-in.
 
+## النسخة المفردة (بدون سيرفر) · Standalone single-file build
+
+<div dir="rtl">
+
+`standalone/securecode-studio-standalone-1.0.1.html` ملف واحد فيه التمارين كلها (٣١ تمرين و١١٣ خطوة)، نفس تمارين نسخة السيرفر. نزّله وافتحه في المتصفح على طول: مفيش حساب، مفيش تسجيل، ومفيش سيرفر — كل حاجة بتشتغل جوه الصفحة، وتقدم المتدرب بيتحفظ في المتصفح، وزرار «Export my answers» بيصدّر إجاباته.
+
+</div>
+
+`standalone/securecode-studio-standalone-1.0.1.html` is one file holding every exercise (31 exercises, 113 steps) — the same exercises as the server build. Download it and open it in a browser: no account, no registration and no server; everything runs inside the page, progress is saved in the browser, and "Export my answers" exports the trainee's answers.
+
+<div dir="rtl">
+
+**طريقة الفتح:** نزّل الملف (زرار `Download raw file`) وبعدين دبل كليك عليه، أو اسحبه على نافذة المتصفح. ينفع تحطه على فلاشة أو تنسخه على أجهزة المتدربين. لو محتاج تسجيل المتدربين ولوحة المدرّب، استخدم نسخة السيرفر.
+
+</div>
+
+**How to open:** download the file (`Download raw file`), then double-click it or drag it into a browser window. It can go on a USB stick or be copied to each trainee's machine. For trainee registration and the trainer panel, use the server build.
+
 ## Tech stack
 
 Node.js, HTML/CSS/JavaScript, JSON storage
