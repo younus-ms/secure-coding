@@ -93,6 +93,24 @@ Opening `public/index.html` directly gives all exercises with no sign-in.
 
 **How to open:** download the file (`Download raw file`), then double-click it or drag it into a browser window. It can go on a USB stick or be copied to each trainee's machine. For trainee registration and the trainer panel, use the server build.
 
+<div dir="rtl">
+
+## حساب المدرب
+
+- أول تشغيل: افتح `http://localhost:4000` من نفس جهاز السيرفر واعمل حساب المدرب (اسم المستخدم `trainer`). الحساب بيتعمل من الجهاز ده بس، فمتدرب على الشبكة ما يقدرش يحجزه.
+- تغيير كلمة السر وإنت داخل: زر «Change password» في الشريط الجانبي.
+- نسيت كلمة السر: أوقف السيرفر واعمل `node reset-trainer.js`، وبعدين اعمل الحساب من جديد.
+- `data/db.json` فيه الحسابات والجلسات: ما تشاركوش مع حد.
+
+</div>
+
+## Trainer account
+
+- First run: open `http://localhost:4000` on the machine running the server and create the trainer account (the username is always `trainer`). Only that machine can create it, so a trainee on the network cannot claim it.
+- To change the password while signed in, use **Change password** in the sidebar.
+- Forgot the password: stop the server, run `node reset-trainer.js`, then create the account again.
+- `data/db.json` holds the accounts and login sessions: do not share it.
+
 ## Tech stack
 
 Node.js, HTML/CSS/JavaScript, JSON storage
