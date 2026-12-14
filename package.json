@@ -1,1 +1,1 @@
-{"name":"securecode-studio-server","version":"1.0.1","private":true,"description":"SecureCode Studio with trainee registration and trainer panel (no dependencies)","main":"server.js","scripts":{"start":"node server.js"},"engines":{"node":">=18"}}
+{"name":"securecode-studio-server","version":"1.0.2","private":true,"description":"SecureCode Studio with trainee registration and trainer panel (no dependencies)","main":"server.js","scripts":{"start":"node server.js"},"engines":{"node":">=18"}}
