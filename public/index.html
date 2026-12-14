@@ -64,13 +64,15 @@ input.sm{width:70px;background:#0f1330;color:var(--tx);border:1px solid #3a4278;
 button.sb2{background:#2a3162;color:var(--tx);border:0;border-radius:8px;padding:6px 11px;font:inherit;cursor:pointer}button.dg{background:#4a1d28;color:#ffd0d6;border:0;border-radius:8px;padding:6px 11px;font:inherit;cursor:pointer}
 details{margin:4px 0}details pre{white-space:pre-wrap;background:#0a0d1e;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12.5px}
 @media(max-width:820px){#app{grid-template-columns:1fr}aside{position:static;height:auto}main{padding:16px}}
+.term{background:#080b16;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;max-height:320px;overflow:auto;margin:10px 0;white-space:pre-wrap;word-break:break-word}
+.term code{background:none;padding:0;font:inherit}
 </style></head><body><div id="app"><aside id="side"></aside><main id="main"></main></div>
 <script>
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let P={};try{P=JSON.parse(localStorage.getItem('seclab.v1')||'{}');}catch(e){}
 const save=()=>{if(!window.SRVMODE){try{localStorage.setItem('seclab.v1',JSON.stringify(P));}catch(e){}}if(window.onSave)window.onSave();};
-const EX=[],DAYS={1:'Day 1 · Foundations & Input Validation',2:'Day 2 · AuthN, AuthZ & Code Review',3:'Day 3 · Data Privacy & Protection',4:'Day 4 · APIs, Secrets, PbD & Capstone'};
+const EX=[],DAYS={1:'Day 1 · Foundations & Input Validation',2:'Day 2 · AuthN, AuthZ & Code Review',3:'Day 3 · Data Privacy & Protection',4:'Day 4 · APIs, Secrets, PbD & Capstone',5:'Individual Labs · Hands-on Simulator'};
 const I=(title,html,g)=>({t:'i',title,html,g});
 const M=(title,q,o,a,why,g)=>({t:'m',title,q,o,a,why,g});
 const X=(title,q,o,a,why,g)=>({t:'x',title,q,o,a,why,g});
@@ -101,7 +103,7 @@ function side(){
  let h=`<div class="logo">Secure<b>Code</b> Studio</div><div class="sub">Secure Coding &amp; Data Privacy · hands-on exercises</div>
  <div class="ov"><b>${dn} / ${tot}</b> steps done<div class="bar"><i style="width:${tot?dn/tot*100:0}%"></i></div><div class="mut" style="font-size:12px;margin-top:6px">${ps} solved correctly · ${EX.filter(e=>nDone(e)===e.steps.length).length}/${EX.length} exercises complete</div></div>
  <button class="nx ${CUR?'':'on'}" onclick="nav(null)">🏠 Overview</button>`;
- for(const d of [1,2,3,4]){h+=`<div class="day">${DAYS[d]}</div>`;
+ for(const d of [1,2,3,4,5]){h+=`<div class="day">${DAYS[d]}</div>`;
   for(const e of EX.filter(x=>x.day==d)){const n=nDone(e),full=n===e.steps.length;h+=`<button class="nx ${CUR===e.id?'on':''}" onclick="nav('${e.id}')"><span class="d ${full?'full':n?'part':''}">${full?'✓':''}</span><span><span class="mut mono" style="font-size:11.5px">${e.id}</span> ${esc(e.title)}</span></button>`;}}
  h+=`<div class="row"><button class="b g" onclick="exportAll()">⬇ Export my answers</button><button class="b o" onclick="resetAll()">Reset progress</button></div>`;
  $('#side').innerHTML=h;}
@@ -119,7 +121,7 @@ function main(){
 function nextBtn(ex){const k=EX.indexOf(ex)+1;return k<EX.length?` <button class="b" onclick="nav('${EX[k].id}')">Next: ${esc(EX[k].title)} →</button>`:'';}
 function tg(id,i){const ex=EX.find(e=>e.id===id),g=gs(ex,i);g.open=!g.open;render();}
 function home(){let h=`<div class="hero"><h1>Secure Coding &amp; Data Privacy: hands-on exercises</h1><div>${EX.length} guided exercises across the 4 course days. Each exercise is a short set of steps with a built-in guide, instant feedback, and a group-activity version for the classroom. No account, no server: everything runs in this page and your progress stays in this browser.</div></div>`;
- for(const d of [1,2,3,4]){h+=`<h2 style="margin-top:18px">${DAYS[d]}</h2><div class="home">`;
+ for(const d of [1,2,3,4,5]){h+=`<h2 style="margin-top:18px">${DAYS[d]}</h2><div class="home">`;
   for(const e of EX.filter(x=>x.day==d))h+=`<div class="hc" onclick="nav('${e.id}')"><span class="tag f">${esc(e.fmt)}</span><span class="tag">⏱ ${esc(e.time)}</span><div style="margin-top:6px"><b>${e.id}</b> ${esc(e.title)}</div><div class="bar"><i style="width:${nDone(e)/e.steps.length*100}%"></i></div></div>`;h+='</div>';}
  $('#main').innerHTML=h;}
 function guide(s){const g=s.g||DG[s.t];return `<div class="guide"><b>Step guide</b><ol>${g.map(x=>`<li>${x}</li>`).join('')}</ol></div>`;}
@@ -147,6 +149,19 @@ function body(ex,s,i){const g=gs(ex,i),id=ex.id;let h=guide(s)+`<div>${s.q||s.ht
   if(g.out)h+=g.out;if(g.show)h+=`<div class="fb nt"><b>Model answer</b><br>${s.model}</div>`;}
  if(s.t==='k'){s.list.forEach((o,k)=>{const on=(g.v||[]).includes(k);h+=`<label class="opt ${on?'sel':''}"><input type="checkbox" ${on?'checked':''} onchange="tgX(${eid},${k})">${o}</label>`;});
   h+=`<div class="row"><button class="b" onclick="chkK(${eid})">Mark complete</button></div>`;}
+ if(s.t==='s'){if(g.v===undefined)g.v='';
+  h+=`<div class="row"><input class="cm" style="flex:1;min-width:260px" id="si_${i}" value="${esc(g.v)}" placeholder="${esc(s.prompt||'')}" oninput="gs(EXB('${id}'),${i}).v=this.value" onkeydown="if(event.key==='Enter'){event.preventDefault();runS(${eid})}"><button class="b" onclick="runS(${eid})">▶ Run</button><button class="b g" onclick="gs(EXB('${id}'),${i}).hint=1;render()">Hint</button><button class="b o" onclick="rev(${eid})">Show a working attack</button></div>`;
+  if(g.log)h+=g.log;
+  if(g.hint)h+=fbk('nt','💡 '+esc(s.hint));
+  if(g.show)h+=`<pre class="cb" style="padding:10px 14px">${esc(s.solution)}</pre>`;}
+ if(s.t==='g'){if(g.v===undefined)g.v=pr(ex).ans[i]!==undefined?pr(ex).ans[i]:s.starter;
+  h+=`<div class="mut" style="font-size:12.5px;margin:8px 0 4px">The vulnerable version:</div><pre class="cb" style="padding:10px 14px">${esc(s.vuln)}</pre>
+  <div class="mut" style="font-size:12.5px;margin:10px 0 4px">Your fix:</div>
+  <textarea class="code" spellcheck="false" oninput="gs(EXB('${id}'),${i}).v=this.value;pr(EXB('${id}')).ans[${i}]=this.value;save()" onkeydown="tabK(event)">${esc(g.v)}</textarea>
+  <div class="row"><button class="b" onclick="runG(${eid})">▶ Run checks</button><button class="b g" onclick="gs(EXB('${id}'),${i}).hint=1;render()">Hint</button><button class="b o" onclick="rev(${eid})">Show solution</button><button class="b o" onclick="gs(EXB('${id}'),${i}).v=EXB('${id}').steps[${i}].starter;render()">Reset</button></div>`;
+  if(g.hint)h+=fbk('nt','💡 '+esc(s.hint));
+  if(g.out)h+=g.out;
+  if(g.show)h+=`<pre class="cb" style="padding:10px 14px">${esc(s.solution)}</pre>`;}
  if(g.msg)h+=g.msg;
  if(pr(ex).s[i]===undefined&&s.t!=='i')h+=`<div class="row"><button class="b o" onclick="setDone(EXB('${id}'),${i},2)">Skip step →</button></div>`;
  if(g.show&&(s.t==='m'||s.t==='x'))h+=fbk('nt','<b>Answer:</b> '+(s.t==='m'?esc(s.o[s.a]):s.a.map(k=>esc(s.o[k])).join('; '))+'<br>'+s.why);
@@ -172,6 +187,27 @@ function runF(id,i){const ex=EXB(id),s=ex.steps[i],g=gs(ex,i);let fn;
   const good=!err&&JSON.stringify(r)===JSON.stringify(t.e);if(good)ok++;h+=`<div class="tr ${good?'p':'f'}">${good?'✅':'❌'} ${esc(t.l)}${good?'':` <span class="mut">(got ${err?'error: '+esc(err):esc(JSON.stringify(r))}, expected ${esc(JSON.stringify(t.e))})</span>`}</div>`;}
  g.out=`<div style="margin-top:10px"><b>${ok} / ${s.tests.length} tests passed</b>${h}</div>`;g.msg='';
  if(ok===s.tests.length){pass(ex,i,'All tests pass.');}else render();}
+function runS(id,i){const ex=EXB(id),s=ex.steps[i],g=gs(ex,i);let r;
+ try{r=s.run(g.v||'',g);}catch(e){g.log=fbk('bad','⚠ '+esc(e.message));g.msg='';return render();}
+ g.log=term((r&&r.log)||[]);g.msg='';
+ if(r&&r.win)return pass(ex,i,'Attack succeeded: that is the vulnerability. Now fix it in the next step.');
+ render();}
+function runG(id,i){const ex=EXB(id),s=ex.steps[i],g=gs(ex,i);let fn;
+ if(typeof window.process!=='object')window.process={env:{API_KEY:'sk_test_env_value'}};
+ try{fn=new Function(g.v+'\nreturn typeof '+s.fname+"==='function'?"+s.fname+':null;')();if(!fn)throw new Error('Function '+s.fname+' not found.');}
+ catch(e){g.out=fbk('bad','⚠ '+esc(e.message));g.msg='';return render();}
+ let okN=0,h='';
+ for(const c of s.checks){let r,err=null;const unset=c.env==='unset';
+  try{if(unset)process.env.API_KEY=undefined;r=fn.apply(null,c.a);}catch(e){err=e.message;}finally{if(unset)process.env.API_KEY='sk_test_env_value';}
+  let good=false;
+  if(c.custom==='unique'){let a,b;try{a=fn.apply(null,c.a);b=fn.apply(null,c.a);}catch(e){err=e.message;}
+   good=!err&&!!a&&!!b&&a.salt!==b.salt&&a.hash!==b.hash&&!!a.salt&&!!a.hash;}
+  else good=!err&&!!c.ok(r,...c.a,g.v);
+  if(good)okN++;
+  const tag=c.kind==='attack'?'<span class="kbd">attack</span> ':'<span class="kbd">normal</span> ';
+  h+=`<div class="tr ${good?'p':'f'}">${good?'✅':'❌'} ${tag}${esc(c.l)}${good?'':` <span class="mut">(${err?'error: '+esc(err):'this case did not pass'})</span>`}</div>`;}
+ g.out=`<div style="margin-top:10px"><b>${okN} / ${s.checks.length} checks passed</b>${h}<div class="mut" style="font-size:12.5px;margin-top:6px">Attacks must be blocked and normal requests must keep working.</div></div>`;g.msg='';
+ if(okN===s.checks.length)pass(ex,i,'Every attack is blocked and every normal case still works.');else render();}
 function chkW(id,i){const ex=EXB(id),s=ex.steps[i],g=gs(ex,i),t=(g.v||'').toLowerCase();let ok=0,h='';
  for(const r of s.rubric){const hit=r[1].split(',').some(k=>t.includes(k.trim().toLowerCase()));if(hit)ok++;h+=`<div class="tr ${hit?'p':'f'}">${hit?'✅':'⬜'} ${esc(r[0])}</div>`;}
  g.out=`<div style="margin-top:10px"><b>Covered ${ok} of ${s.rubric.length} key ideas</b>${h}<div class="mut" style="font-size:12.5px">This is a keyword check, not a grade: rephrase freely, and compare with the model answer.</div></div>`;g.msg='';
@@ -442,6 +478,490 @@ E('4','4.8','Final Mini-CTF','Teams · mixed challenges','45 min','A closing cha
  F('Challenge 4: Logs','Write redactToken(line): replace the value after "Authorization: Bearer " with "[REDACTED]".','redactToken','function redactToken(line) {\n  \n}',[{a:['GET /x Authorization: Bearer abc.def.ghi 200'],e:'GET /x Authorization: Bearer [REDACTED] 200',l:'token redacted'},{a:['GET /health 200'],e:'GET /health 200',l:'nothing to redact'}],'function redactToken(line) {\n  return line.replace(/(Authorization: Bearer )\\S+/g, "$1[REDACTED]");\n}','Use replace with a regex group that keeps the label and replaces only the token.'),
  M('Challenge 5: Design','Which single design choice removes the most risk in a loyalty app?',['Longer passwords','Collect less data and keep it for a shorter time','A bigger server','Dark mode'],1,'Data you do not hold cannot leak. <b>FLAG{less-data-less-risk}</b>')
  ],['Run it as a timed team CTF. Each team writes the flags it earned on the board; the first team with all 5 wins.','Close with the enduring principles: deny by default, allowlist, minimize data, see the missing controls.']);
+/* ================= Individual Labs · Hands-on Simulator =================
+   10 solo labs (L1-L10), 4 steps each: briefing, attack the vulnerable
+   target from a console, fix the code and pass the simulator's checks, then
+   a short lesson question. The models here are small teaching simulations,
+   not real engines. */
+const S=(title,q,cfg)=>({t:'s',title,q,...cfg});
+const G=(title,q,cfg)=>({t:'g',title,q,...cfg});
+const term=(lines)=>`<div class="term">${lines.map(l=>`<div>${l}</div>`).join('')}</div>`;
+const ok=(m)=>`<span style="color:var(--ok)">${m}</span>`;
+const bad=(m)=>`<span style="color:var(--bad)">${m}</span>`;
+const mut=(m)=>`<span class="mut">${m}</span>`;
+const LABDG={
+ s:['Read the briefing above.','Type a payload or a command in the box and press Run (or Enter).','Watch the output: keep going until the attack succeeds.','Use Hint, or Show a working attack, if you get stuck.'],
+ g:['Read the vulnerable code, then edit the code box.','Press Run checks: every attack must be blocked and every normal case must still work.','Use Hint, or Show solution, if you get stuck.','Press Reset to go back to the starting code.']
+};
+
+
+/* teaching stubs used by the password-storage lab: small models, not real crypto */
+window.fastHash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h.toString(16).padStart(8,'0');};
+window.randomSalt=n=>{let s='';for(let i=0;i<n;i++)s+='0123456789abcdef'[Math.floor(Math.random()*16)];return s;};
+window.kdf=(pw,salt)=>'kdf$'+window.fastHash(salt+pw)+window.fastHash(pw+salt);
+DG.s=LABDG.s;DG.g=LABDG.g;
+/* ---------------- L1: SQL injection ---------------- */
+const L1_USERS=[{id:1,name:'alice',role:'user',pass:'wonderland'},{id:2,name:'bob',role:'user',pass:'builder'},{id:3,name:'admin',role:'admin',pass:'S3cr3t!admin'}];
+function l1run(inp){
+  const q=`SELECT id, name, role FROM users WHERE username = '${inp}' AND password = 'anything'`;
+  const log=[mut('app runs:')+` <code>${esc(q)}</code>`];
+  let rows=[];
+  const t=inp.toLowerCase().replace(/\s+/g,' ');
+  if(/or\s+'?1'?\s*=\s*'?1|or\s+'a'\s*=\s*'a|or\s+1\s*=\s*1/.test(t)){rows=L1_USERS;log.push(mut('the OR is always true → every row matches'));}
+  else if(t.includes('union')){rows=L1_USERS.map(u=>({id:u.id,name:u.pass,role:'(from users)'}));log.push(mut('UNION appends a second result set'));}
+  else if(t.includes('--')){const name=t.split('--')[0].replace(/['\s]/g,'');rows=L1_USERS.filter(u=>u.name===name);log.push(mut('-- comments out the password check'));}
+  else {const name=t.replace(/['\s]/g,'');rows=L1_USERS.filter(u=>u.name===name);}
+  log.push(mut('rows returned: '+rows.length));
+  for(const r of rows)log.push(`  ${r.id} | ${esc(r.name)} | ${r.role}`);
+  const win=rows.length>1||rows.some(r=>r.role==='admin');
+  return {log,win};
+}
+E(5,'L1','SQL Injection: read the whole table','Individual lab · console + fix','20 min',
+ 'A login endpoint builds its SQL by pasting the username into the query string. Break out of the string, then fix the query so the input can never change its meaning.',
+ [I('Briefing','<b>Target:</b> <code>POST /login</code> builds <code>SELECT id,name,role FROM users WHERE username = \'&lt;input&gt;\' AND password = \'&lt;input&gt;\'</code>.<br><br>The password you type is ignored for this lab. Your job is to get rows you are not entitled to: another user, or the admin account. Try a quote first, then a tautology, then a comment.',['Type <code>alice</code> and Run to see a normal answer.','Now type <code>\' OR \'1\'=\'1</code> and Run.','If that fails, try <code>admin\'--</code>.']),
+  S('Attack the login query','Send a username. The console prints the exact SQL that ran and the rows it returned.',
+   {prompt:"username, e.g. alice or  ' OR '1'='1",run:l1run,hint:'Close the quote, then make the WHERE clause always true, or comment out the rest with --.',solution:"' OR '1'='1",g:['Type alice and Run to see one row.','Break out of the string with a single quote.','Make the condition always true, or end the query early with --.']}),
+  G('Fix the query','Rewrite the query builder so the username is passed as a parameter and can never become SQL. Return <code>{sql, params}</code>.',
+   {vuln:`function buildQuery(username) {
+  return { sql: "SELECT id, name, role FROM users WHERE username = '" + username + "'", params: [] };
+}`,
+    fname:'buildQuery',starter:`function buildQuery(username) {
+  // Return { sql: "... username = ?", params: [username] }
+  return { sql: "SELECT id, name, role FROM users WHERE username = '" + username + "'", params: [] };
+}`,hint:'Use a placeholder (? or $1 or :name) in the SQL and put the value in params.',
+    solution:`function buildQuery(username) {
+  return { sql: "SELECT id, name, role FROM users WHERE username = ?", params: [username] };
+}`,
+    checks:[
+     {l:'alice is passed as a parameter, not inside the SQL',kind:'normal',a:['alice'],ok:(r,i)=>!!r&&r.params&&r.params[0]===i&&!r.sql.includes(i)&&/\?|:\w+|\$\d/.test(r.sql)},
+     {l:"attack: ' OR '1'='1 stays a value",kind:'attack',a:["' OR '1'='1"],ok:(r,i)=>!!r&&r.params&&r.params[0]===i&&!r.sql.includes('OR')&&!/1\s*=\s*1/.test(r.sql)},
+     {l:"attack: admin'-- stays a value",kind:'attack',a:["admin'--"],ok:(r,i)=>!!r&&r.params&&r.params[0]===i&&!r.sql.includes(i)&&/\?|:\w+|\$\d/.test(r.sql)},
+     {l:"attack: ' UNION SELECT password FROM users -- stays a value",kind:'attack',a:["' UNION SELECT password FROM users --"],ok:(r,i)=>!!r&&r.params&&r.params[0]===i&&!/union/i.test(r.sql)}
+    ]}),
+  M('Why it works','Why does a parameterized query stop SQL injection?',
+   ['Because the database escapes the quote characters','Because the value is sent separately from the SQL text, so it is only ever data','Because the query is faster','Because the username is validated by a regex'],1,
+   'With parameters the driver sends the statement and the values on separate paths; the server compiles the statement first, so no value can become syntax. Escaping is a fallback, not the mechanism.')],
+ ['Which queries in your own code build SQL from strings?','Who reviews the code that touches the database?']);
+
+/* ---------------- L2: XSS ---------------- */
+function l2run(inp){
+  const log=[mut('stored comment:')+` ${esc(inp)}`,mut('the browser renders it inside the page:')];
+  const html=`<div class="c">${inp}</div>`;
+  log.push(esc(html));
+  const hits=[];
+  if(/<script/i.test(inp))hits.push('<script> element');
+  if(/\son\w+\s*=/i.test(inp))hits.push('inline event handler (onerror/onload/...)');
+  if(/javascript:/i.test(inp))hits.push('javascript: URL');
+  if(/<img[^>]+src\s*=\s*['"]?x/i.test(inp)&&/onerror/i.test(inp))hits.push('image error handler');
+  if(hits.length){log.push(bad('the attacker script runs in the victim\'s browser')+mut(' → '+hits.join(', ')));return {log,win:true};}
+  log.push(ok('the payload is inert: it stays text on the page'));
+  return {log,win:false};
+}
+E(5,'L2','Cross-Site Scripting: make a comment execute','Individual lab · console + fix','20 min',
+ 'A comment box stores what you type and writes it into the page as HTML. Get a script to run, then escape the output so no comment can ever execute.',
+ [I('Briefing','<b>Target:</b> a comment form that renders <code>&lt;div class="c"&gt;YOUR COMMENT&lt;/div&gt;</code> with no escaping.<br><br>Your payload must make the browser <i>run</i> something. Then fix the renderer so any payload is displayed as harmless text.',['Try plain text first.','Then try <code>&lt;script&gt;alert(1)&lt;/script&gt;</code>.','If script tags are filtered in real life, an event handler such as <code>&lt;img src=x onerror=alert(1)&gt;</code> is the usual bypass.']),
+  S('Attack the comment box','Type a comment. The console shows the HTML the browser receives and whether anything executed.',
+   {prompt:'a comment, e.g. <script>alert(1)<\/script>',run:l2run,hint:'You need real markup: a script tag, or an attribute that fires on its own (onerror).',solution:'<img src=x onerror=alert(1)>',g:['Plain text never executes.','Markup does.','Event handlers fire without user action.']}),
+  G('Fix the output encoding','Write <code>escapeHtml(s)</code> so every comment is displayed as text. It must escape &amp;, &lt;, &gt;, &quot; and \'.',
+   {vuln:`function render(comment) {
+  return '<div class="c">' + comment + '</div>';
+}`,
+    fname:'escapeHtml',starter:`function escapeHtml(s) {
+  // Replace &, <, >, " and ' with their entities
+  return s;
+}`,hint:'Replace & first, then the angle brackets and quotes.',
+    solution:`function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}`,
+    checks:[
+     {l:'"Great session" is unchanged',kind:'normal',a:['Great session'],ok:r=>r==='Great session'},
+     {l:'& becomes &amp;',kind:'normal',a:['Tom & Jerry'],ok:r=>r==='Tom &amp; Jerry'},
+     {l:'<script> is neutralised',kind:'attack',a:['<script>alert(1)<\/script>'],ok:r=>!/<script/i.test(r)&&r.includes('&lt;script&gt;')},
+     {l:'onerror handler is neutralised',kind:'attack',a:['<img src=x onerror=alert(1)>'],ok:r=>!/<img/i.test(r)},
+     {l:'quotes cannot break out of an attribute',kind:'attack',a:['" onmouseover="alert(1)'],ok:r=>!/"/.test(r)&&r.includes('&quot;')}
+    ]}),
+  M('Where else does it bite?','A value is echoed into an HTML attribute: <code>&lt;input value="USER"&gt;</code>. Which encoding is required?',
+   ['HTML entity encoding, including quotes','URL encoding','Base64','None, attributes are safe'],0,
+   'Attribute context still needs HTML entity encoding, and quotes must be encoded or the value can close the attribute and add an event handler.')],
+ ['Which templates in your stack escape by default, and which do not?','What is your Content-Security-Policy today?']);
+
+/* ---------------- L3: IDOR ---------------- */
+const L3_INV={1042:{id:1042,owner:'u1',total:'EGP 4,300'},1043:{id:1043,owner:'u2',total:'EGP 91,000'},1044:{id:1044,owner:'u3',total:'EGP 12,750'}};
+function l3run(inp){
+  const m=String(inp).match(/(\d{3,})/);
+  const id=m?m[1]:'';
+  const log=[mut('you are signed in as u1 (your own invoice is 1042)'),mut('GET /api/invoices/'+esc(id))];
+  const inv=L3_INV[id];
+  if(!inv){log.push(bad('404 not found'));return {log,win:false};}
+  log.push(ok('200 OK')+` ${esc(JSON.stringify(inv))}`);
+  if(inv.owner!=='u1'){log.push(bad('this invoice belongs to '+inv.owner+' and you are u1'));return {log,win:true};}
+  log.push(ok('this is your own invoice, so nothing was leaked'));
+  return {log,win:false};
+}
+E(5,'L3','IDOR: open someone else\'s invoice','Individual lab · console + fix','15 min',
+ 'An invoice endpoint looks up any id the caller sends and never checks who owns it. Read another customer\'s invoice, then add the ownership check.',
+ [I('Briefing','<b>Target:</b> <code>GET /api/invoices/:id</code> returns the invoice for any id, to any signed-in user.<br><br>You are user <b>u1</b> and your invoice is <b>1042</b>. Fetch an invoice that is not yours.',['Request 1042 first to see a normal answer.','Then change one digit.']),
+  S('Attack the invoice endpoint','Type a path or just an id. The console shows the request and the response.',
+   {prompt:'e.g. /api/invoices/1043',run:l3run,hint:'Sequential ids are the classic finding: try the neighbours of your own invoice.',solution:'/api/invoices/1043',g:['Your invoice is 1042.','Ids are sequential.','Try 1043.']}),
+  G('Fix the authorization check','Write <code>canView(userId, invoice)</code>: true only when the caller owns the invoice. Missing values must deny.',
+   {vuln:`function canView(userId, invoice) {
+  return true; // logged in is enough
+}`,
+    fname:'canView',starter:`function canView(userId, invoice) {
+  return true;
+}`,hint:'Deny by default: check that both values exist before comparing owners.',
+    solution:`function canView(userId, invoice) {
+  return !!userId && !!invoice && invoice.owner === userId;
+}`,
+    checks:[
+     {l:'owner reads their own invoice',kind:'normal',a:['u1',{owner:'u1'}],ok:r=>r===true},
+     {l:'another user is denied',kind:'attack',a:['u2',{owner:'u1'}],ok:r=>r===false},
+     {l:'missing user is denied even when owner is missing too',kind:'attack',a:[undefined,{owner:undefined}],ok:r=>r===false},
+     {l:'no invoice object is denied',kind:'attack',a:['u1',null],ok:r=>r===false}
+    ]}),
+  M('Which control is missing?','The endpoint checks "is the caller signed in" and returns any invoice by id. What is missing?',
+   ['Authentication','Object-level authorization (ownership check)','Rate limiting','Input validation'],1,
+   'The caller is authenticated, so the gap is authorization on the object itself: the code never compares the invoice owner with the caller.')],
+ ['List every endpoint that takes an object id.','Does each one check ownership, or only login?']);
+
+/* ---------------- L4: password storage ---------------- */
+const L4_DICT=['password','123456','welcome','summer2024','qwerty','letmein','admin123','iloveyou'];
+const L4_HASH=p=>{let h=0;for(const c of String(p))h=(h*31+c.charCodeAt(0))>>>0;return h.toString(16).padStart(8,'0');};
+const L4_TABLE=[['alice',L4_HASH('summer2024')],['bob',L4_HASH('qwerty')],['carol',L4_HASH('welcome')]];
+function l4run(inp){
+  const cmd=String(inp).trim().toLowerCase();
+  const log=[];
+  if(!cmd||cmd==='dump'||cmd==='leak'){
+    log.push(mut('stolen users table (fast hash, no salt):'));
+    for(const [u,h] of L4_TABLE)log.push(`  ${u} : ${h}`);
+    log.push(mut('try: crack <hash>   (the attacker has a dictionary)'));
+    return {log,win:false};
+  }
+  const m=cmd.match(/^crack\s+([0-9a-f]{6,})$/);
+  if(!m){log.push(bad('unknown command'));log.push(mut('commands: dump, crack <hash>'));return {log,win:false};}
+  const target=m[1];
+  const hit=L4_DICT.find(p=>L4_HASH(p)===target);
+  if(hit){log.push(ok('cracked in '+L4_DICT.indexOf(hit)+' guesses')+`: ${esc(target)} → "${esc(hit)}"`);log.push(bad('a fast hash with no salt falls to a dictionary in milliseconds'));return {log,win:true};}
+  log.push(bad('not in this dictionary'));return {log,win:false};
+}
+E(5,'L4','Password storage: crack the leaked table','Individual lab · console + fix','20 min',
+ 'The users table leaks with fast, unsalted hashes. Recover a password with a small dictionary, then store passwords so a leak is expensive to crack.',
+ [I('Briefing','<b>Target:</b> a leaked table of password hashes produced by a fast hash with no salt. An attacker with that table runs a dictionary offline: no rate limit, no logs, no lockout.<br><br>Type <code>dump</code> to see the table, then crack one entry.',['Start with dump.','Then crack the hash next to alice.','The dictionary is the eight most common passwords.']),
+  S('Attack the leaked hashes','An offline dictionary attack. Commands: <code>dump</code>, <code>crack &lt;hash&gt;</code>.',
+   {prompt:'dump  then  crack <hash>',run:l4run,hint:'Run dump first, then crack the hash you see for alice.',solution:'crack ' + L4_TABLE[0][1],g:['dump lists the hashes.','crack <hash> tries the dictionary.','alice used a very common pattern.']}),
+  G('Fix how passwords are stored','Write <code>storePassword(pw)</code> returning <code>{algo, salt, hash}</code>. It must use a slow KDF, a unique random salt per call, and never return the plaintext.',
+   {vuln:`function storePassword(pw) {
+  return { algo: 'sha256', salt: '', hash: fastHash(pw) };
+}`,
+    fname:'storePassword',starter:`function storePassword(pw) {
+  // slow KDF + unique random salt
+  return { algo: 'sha256', salt: '', hash: fastHash(pw) };
+}`,hint:'algo must be argon2id, bcrypt or scrypt. Salt must be long and different on every call.',
+    solution:`function storePassword(pw) {
+  const salt = randomSalt(16);
+  return { algo: 'scrypt', salt: salt, hash: kdf(pw, salt) };
+}`,
+    checks:[
+     {l:'uses a slow KDF (argon2id, bcrypt or scrypt)',kind:'normal',a:['Summer2024!'],ok:r=>!!r&&['argon2id','bcrypt','scrypt'].includes(String(r.algo).toLowerCase())},
+     {l:'salt is present and at least 16 characters',kind:'normal',a:['Summer2024!'],ok:r=>!!r&&typeof r.salt==='string'&&r.salt.length>=16},
+     {l:'the stored value is not the plaintext',kind:'normal',a:['Summer2024!'],ok:(r,p)=>!!r&&r.hash!==p&&!String(r.hash).includes(p)},
+     {l:'two calls with the same password give different salts and hashes',kind:'normal',a:['Summer2024!'],ok:(r,p,fn)=>false,custom:'unique'},
+     {l:'a leaked row still does not reveal the password',kind:'attack',a:['hunter2'],ok:(r,p)=>!!r&&String(r.hash)!==p}
+    ]}),
+  M('What buys the time?','Two databases leak. A has MD5, B has Argon2id with a unique salt. What actually changes for the attacker?',
+   ['Nothing, a hash is a hash','In B each guess is slow and must be redone per user, so the dictionary attack becomes expensive','B is only safer because it is longer','B is reversible, so support can read it'],1,
+   'A slow, memory-hard KDF with a per-user salt makes each guess costly and stops precomputed tables: the same dictionary that takes milliseconds against MD5 takes months against Argon2id.')],
+ ['Which hash does each of your systems use today?','Do you know it from the code, or from an assumption?']);
+
+/* ---------------- L5: brute force and lockout ---------------- */
+const L5_PIN='4917';
+function l5run(inp,g){
+  const cmd=String(inp).trim().toLowerCase();
+  const log=[];
+  const m=cmd.match(/^(?:bot|attack|run)?\s*(\d{1,7})$/);
+  if(!m){log.push(mut('send a number of guesses, e.g. 10000'));return {log,win:false};}
+  const n=Math.min(parseInt(m[1],10),1000000);
+  const at=parseInt(L5_PIN,10);
+  const needed=at-1000+1; // worst case from 1000 upwards
+  log.push(mut('bot sends '+n.toLocaleString()+' guesses to /api/pin, no delay, no lockout'));
+  if(n>=needed){log.push(bad('PIN found: '+L5_PIN+' after '+needed.toLocaleString()+' attempts ('+(needed/50).toFixed(1)+' s at 50 req/s)'));log.push(mut('the endpoint never slowed down and never locked the account'));return {log,win:true};}
+  log.push(ok('not found in '+n.toLocaleString()+' attempts')+mut(' → the space is only 10,000 values; try more'));
+  return {log,win:false};
+}
+E(5,'L5','Brute force: a bot with no lockout','Individual lab · console + fix','20 min',
+ 'A 4-digit PIN endpoint accepts unlimited guesses. Send a bot at it, then add the lockout the endpoint is missing.',
+ [I('Briefing','<b>Target:</b> <code>POST /api/pin</code> with a 4-digit PIN. There is no rate limit, no lockout and no alert.<br><br>The keyspace is 10,000 values, so an attacker wins by default. Send the bot and watch how long it takes.',['Try a small number of guesses first, e.g. 50.','Then send enough to cover the space.','Notice that nothing throttles you.']),
+  S('Attack the PIN endpoint','Type how many guesses the bot sends (e.g. <code>10000</code>).',
+   {prompt:'number of guesses, e.g. 10000',run:l5run,hint:'The space is 1,000 to 9,999: about 9,000 guesses covers it.',solution:'10000',g:['Send 50 guesses: not enough.','Send 10000: the bot covers the whole range.']}),
+  G('Fix it with a lockout','Write <code>lockout(fails, minutesSince)</code> returning <code>\'block\'</code> or <code>\'allow\'</code>. Block after 5 failures; the block lasts 15 minutes.',
+   {vuln:`function lockout(fails, minutesSince) {
+  return 'allow'; // no limit at all
+}`,
+    fname:'lockout',starter:`function lockout(fails, minutesSince) {
+  return 'allow';
+}`,hint:'Two conditions: enough failures, and still inside the window.',
+    solution:`function lockout(fails, minutesSince) {
+  if (fails >= 5 && minutesSince < 15) return 'block';
+  return 'allow';
+}`,
+    checks:[
+     {l:'no failures, allowed',kind:'normal',a:[0,0],ok:r=>r==='allow'},
+     {l:'4 failures one minute ago, still allowed',kind:'normal',a:[4,1],ok:r=>r==='allow'},
+     {l:'the 5th failure blocks the next try',kind:'attack',a:[5,1],ok:r=>r==='block'},
+     {l:'9 failures block immediately',kind:'attack',a:[9,0],ok:r=>r==='block'},
+     {l:'after the 15 minute window the user can try again',kind:'normal',a:[5,16],ok:r=>r==='allow'}
+    ]}),
+  M('Which control fits?','A 4-digit PIN protects a payment confirmation. Which control set actually stops a bot?',
+   ['A longer PIN only','Rate limiting plus lockout, an alert on repeated failures, and a step-up challenge','Hiding the endpoint','CAPTCHA once at signup'],1,
+   'A 4-digit PIN has 10,000 values: only throttling, lockout and alerting make guessing useless, and a step-up challenge removes the payoff even if one guess lands.')],
+ ['Where in your product can a human guess unlimited times?','Who gets alerted when someone does?']);
+
+/* ---------------- L6: secrets hunt ---------------- */
+const L6_FILES={
+ 'app.js':`const express = require('express');\nconst cfg = require('./config');\napp.get('/', (req,res)=>res.send('ok'));\napp.listen(3000);`,
+ 'config.js':`// TODO: move to environment variables\nconst API_KEY = "sk_live_51H8xQ2eZvKYlo2C9tB7n";\nconst DB_URL = "postgres://app:Pa55w0rd@db.internal:5432/prod";\nmodule.exports = { API_KEY, DB_URL };`,
+ '.env.example':`API_KEY=your_key_here\nDB_URL=postgres://user:pass@host:5432/db`,
+ 'README.md':`# billing-service\nRun: npm start\nSee config.js for settings.`,
+ 'package.json':`{ "name": "billing-service", "version": "1.4.2" }`
+};
+const L6_GIT=[
+ {ref:'a91c3f0',msg:'Add billing webhook',files:{'config.js':`const API_KEY = "sk_live_OLD_9f2b1c";\nmodule.exports = { API_KEY };`}},
+ {ref:'7d02e18',msg:'Rotate the key the wrong way: paste the new one in code',files:{'config.js':`const API_KEY = "sk_live_51H8xQ2eZvKYlo2C9tB7n";\nmodule.exports = { API_KEY };`}}
+];
+function l6run(inp){
+  const cmd=String(inp).trim();
+  const log=[];
+  if(!cmd||cmd==='ls'){log.push(mut('billing-service/'));Object.keys(L6_FILES).forEach(f=>log.push('  '+f));log.push('  .git/');log.push(mut('try: cat config.js, grep -r sk_live, git log, git show <ref>'));return {log,win:false};}
+  if(cmd==='git log'){log.push(mut('git log --oneline'));L6_GIT.forEach(c=>log.push(`  ${c.ref} ${c.msg}`));return {log,win:false};}
+  let m=cmd.match(/^git show ([0-9a-f]{6,7})(?::(\S+))?$/);
+  if(m){const c=L6_GIT.find(x=>x.ref===m[1]);if(!c){log.push(bad('unknown ref'));return {log,win:false};}
+    const f=m[2]||'config.js';log.push(mut('git show '+c.ref+':'+f));
+    if(c.files[f]){log.push(esc(c.files[f]));const leak=/sk_live_[A-Za-z0-9_]+/.test(c.files[f]);
+      if(leak)log.push(bad('a live key is committed in history: deleting it later does not remove it'));
+      return {log,win:leak};}
+    log.push(bad('file not in that commit'));return {log,win:false};}
+  m=cmd.match(/^cat\s+(\S+)$/);
+  if(m){const f=m[1];if(!L6_FILES[f]){log.push(bad('cat: '+esc(f)+': no such file'));return {log,win:false};}
+    log.push(esc(L6_FILES[f]));const leak=/sk_live_[A-Za-z0-9_]+/.test(L6_FILES[f]);
+    if(leak)log.push(bad('live API key and a database password, in a tracked file'));
+    return {log,win:leak};}
+  m=cmd.match(/^grep\s+-r\s+(\S+)$/);
+  if(m){const pat=m[1];log.push(mut('grep -r '+esc(pat)));
+    let hit=false;for(const [f,txt] of Object.entries(L6_FILES)){txt.split('\n').forEach((ln,k)=>{if(ln.toLowerCase().includes(pat.toLowerCase())){hit=true;log.push(`${f}:${k+1}: ${esc(ln)}`);}});}
+    if(!hit)log.push(bad('no matches'));
+    const leak=Object.values(L6_FILES).some(t=>/sk_live_[A-Za-z0-9_]+/.test(t));
+    if(hit&&leak)log.push(bad('secrets found in the working tree'));
+    return {log,win:hit&&leak};}
+  log.push(bad('unknown command')+mut(' — commands: ls, cat <file>, grep -r <term>, git log, git show <ref>'));
+  return {log,win:false};
+}
+E(5,'L6','Secrets hunt: find the key in a small repo','Individual lab · mini terminal + fix','25 min',
+ 'A billing service keeps its production key in code. Hunt it down with a miniature terminal, then load the secret from the environment instead.',
+ [I('Briefing','<b>Target:</b> a small repository on a build server. You have a miniature terminal with <code>ls</code>, <code>cat</code>, <code>grep -r</code>, <code>git log</code> and <code>git show</code>.<br><br>Find a live secret. Then fix how the app loads it.',['Start with ls.','Read the files that look like configuration.','Check the history too: a key that was deleted can still be in an old commit.']),
+  S('Hunt for the secret','A miniature terminal. Commands: <code>ls</code>, <code>cat &lt;file&gt;</code>, <code>grep -r &lt;term&gt;</code>, <code>git log</code>, <code>git show &lt;ref&gt;</code>.',
+   {prompt:'ls  |  cat config.js  |  git log',run:l6run,hint:'config.js is the obvious place; git log shows a commit that pasted an older key.',solution:'cat config.js',g:['ls lists the files.','cat config.js.','git show a91c3f0 shows an older key still in history.']}),
+  G('Fix how the secret is loaded','Write <code>config()</code> returning <code>{apiKey: ...}</code> read from the environment. No literal keys in code.',
+   {vuln:`function config() {
+  return { apiKey: "sk_live_51H8xQ2eZvKYlo2C9tB7n" };
+}`,
+    fname:'config',starter:`function config() {
+  return { apiKey: "sk_live_51H8xQ2eZvKYlo2C9tB7n" };
+}`,hint:'Read process.env.API_KEY and never fall back to a real key.',
+    solution:`function config() {
+  return { apiKey: process.env.API_KEY };
+}`,
+    checks:[
+     {l:'reads the value from the environment',kind:'normal',a:[],ok:r=>!!r&&typeof r.apiKey==='string'&&r.apiKey==='sk_test_env_value'},
+     {l:'no literal key left in the function',kind:'normal',a:[],ok:(r,p,f)=>!String(f).includes('sk_live_')},
+     {l:'missing environment variable does not fall back to a real key',kind:'attack',env:'unset',a:[],ok:r=>!!r&&r.apiKey!=='sk_live_51H8xQ2eZvKYlo2C9tB7n'}
+    ]}),
+  M('The key leaked in a commit. What now?','You deleted the key from the file and pushed. What is the first correct action?',
+   ['Nothing, the file is clean','Revoke and rotate the key, then clean the history','Add the file to .gitignore','Rename the variable'],1,
+   'Assume compromise: rotate first, because the old value is in every clone and every CI cache. Cleaning history afterwards is hygiene, not the fix.')],
+ ['Which of your repositories have secrets in their history?','Where do production keys actually live today?']);
+
+/* ---------------- L7: path traversal ---------------- */
+function l7run(inp){
+  const name=String(inp).trim();
+  const log=[mut('GET /download?file='+esc(name)),mut('server: fs.readFileSync(\'/var/www/files/\' + file)')];
+  if(!name){log.push(bad('no file parameter'));return {log,win:false};}
+  const decoded=name.replace(/%2e/gi,'.').replace(/%2f/gi,'/').replace(/\+/g,' ');
+  if(decoded.includes('../')){
+    const target=decoded.split('../').pop();
+    log.push(ok('200 OK')+` ${esc(target==='etc/passwd'||target==='passwd'?'root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin':'(file contents)')}`);
+    log.push(bad('the path escaped /var/www/files and read a system file'));
+    return {log,win:true};
+  }
+  if(decoded.startsWith('/')){log.push(ok('200 OK')+mut(' absolute path read'));log.push(bad('an absolute path ignores the intended folder'));return {log,win:true};}
+  log.push(ok('200 OK')+mut(' report.pdf (contents)'));log.push(ok('stayed inside /var/www/files'));
+  return {log,win:false};
+}
+E(5,'L7','Path traversal: read a file outside the folder','Individual lab · console + fix','20 min',
+ 'A download endpoint concatenates the filename onto a folder path. Escape the folder, then validate the name properly.',
+ [I('Briefing','<b>Target:</b> <code>GET /download?file=NAME</code> runs <code>readFileSync(\'/var/www/files/\' + NAME)</code>.<br><br>There is no normalization and no allowlist. Get out of the folder.',['Ask for report.pdf first.','Then climb out with ../.','Encoded dots and slashes also work: %2e%2e%2f.']),
+  S('Attack the download endpoint','Type the value of the file parameter.',
+   {prompt:'e.g. report.pdf  or  ../../etc/passwd',run:l7run,hint:'Every ../ climbs one folder. %2e%2e%2f is the encoded form.',solution:'../../etc/passwd',g:['report.pdf stays inside.','../ climbs.','../../etc/passwd escapes.']}),
+  G('Fix the file path','Write <code>safePath(name)</code>: return the full path for a plain filename in <code>/var/www/files</code>, and <code>null</code> for anything else.',
+   {vuln:`function safePath(name) {
+  return '/var/www/files/' + name;
+}`,
+    fname:'safePath',starter:`function safePath(name) {
+  return '/var/www/files/' + name;
+}`,hint:'Allowlist the shape: letters, digits, dot, dash, underscore, ending in a known extension. Reject slashes, dots-dots and absolute paths.',
+    solution:`function safePath(name) {
+  if (typeof name !== 'string') return null;
+  if (!/^[A-Za-z0-9_-]{1,40}\.(pdf|csv|txt|png)$/.test(name)) return null;
+  if (name.includes('..') || name.includes('/') || name.includes(String.fromCharCode(92))) return null;
+  return '/var/www/files/' + name;
+}`,
+    checks:[
+     {l:'report.pdf resolves inside the folder',kind:'normal',a:['report.pdf'],ok:r=>r==='/var/www/files/report.pdf'},
+     {l:'Q3-summary.csv resolves',kind:'normal',a:['Q3-summary.csv'],ok:r=>r==='/var/www/files/Q3-summary.csv'},
+     {l:'../../etc/passwd is rejected',kind:'attack',a:['../../etc/passwd'],ok:r=>r===null},
+     {l:'..%2f..%2fetc%2fpasswd is rejected',kind:'attack',a:['..%2f..%2fetc%2fpasswd'],ok:r=>r===null},
+     {l:'an absolute path is rejected',kind:'attack',a:['/etc/passwd'],ok:r=>r===null},
+     {l:'a subfolder is rejected',kind:'attack',a:['sub/report.pdf'],ok:r=>r===null},
+     {l:'an unexpected extension is rejected',kind:'attack',a:['shell.php'],ok:r=>r===null}
+    ]}),
+  M('Why normalize before checking?','Why is "does the string contain ../?" a weak control on its own?',
+   ['Because ../ is rare','Because encodings and duplicate separators can hide it, so you must decode, normalize, then confirm the result is inside the base folder','Because it slows the server','Because filenames are case sensitive'],1,
+   'Attackers encode and double-encode. Decode and normalize first, then compare the resolved absolute path against the base directory: that check cannot be talked around.')],
+ ['Which of your endpoints take a filename from the user?','Is there a canonical-path check, or just string matching?']);
+
+/* ---------------- L8: PII in an API response ---------------- */
+const L8_ORDER={id:1042,card:'4111111111111111',nationalId:'28501011234567',email:'mona@example.com',total:'EGP 4,300'};
+function l8run(inp){
+  const cmd=String(inp).trim().toLowerCase();
+  const log=[];
+  if(!cmd||cmd==='get 1042'||cmd==='get'){log.push(mut('GET /api/orders/1042 (as the customer)'));
+    log.push(esc(JSON.stringify(L8_ORDER,null,1)));
+    log.push(bad('the response carries the full card number, the national id and the email'));
+    log.push(mut('nothing was masked: whoever sees this response, or the logs it lands in, sees the raw data'));
+    return {log,win:true};}
+  if(cmd==='scan'){log.push(mut('scanning the last response for sensitive fields'));
+    log.push('  card       4111111111111111   '+bad('full PAN'));
+    log.push('  nationalId 28501011234567     '+bad('full national id'));
+    log.push('  email      mona@example.com   '+mut('personal data, mask in logs'));
+    log.push(bad('3 sensitive fields exposed to the client'));
+    return {log,win:true};}
+  log.push(bad('unknown command')+mut(' — commands: get 1042, scan'));
+  return {log,win:false};
+}
+E(5,'L8','Data minimization: the API returns too much','Individual lab · console + fix','20 min',
+ 'An order endpoint returns the whole record, including the card number. See what leaks, then mask the card in what you return.',
+ [I('Briefing','<b>Target:</b> <code>GET /api/orders/:id</code> returns the database row as-is.<br><br>The screen only shows the total, but the response carries everything. Fetch the order, then fix the masking.',['Run get 1042.','Then run scan to see which fields are sensitive.','Only the last four digits of a card are ever needed on screen.']),
+  S('Look at the response','Commands: <code>get 1042</code>, <code>scan</code>.',
+   {prompt:'get 1042  or  scan',run:l8run,hint:'Run get 1042 first, then scan.',solution:'scan',g:['get 1042 prints the whole row.','scan names the sensitive fields.']}),
+  G('Fix the masking','Write <code>maskCard(pan)</code>: keep the last four digits, replace every other digit with *, in groups of four. Non-card strings come back unchanged.',
+   {vuln:`function maskCard(pan) {
+  return pan; // the client decides what to show
+}`,
+    fname:'maskCard',starter:`function maskCard(pan) {
+  return pan;
+}`,hint:'Strip spaces first, keep the last four, and rebuild in groups of four separated by spaces.',
+    solution:`function maskCard(pan) {
+  if (typeof pan !== 'string') return pan;
+  const digits = pan.replace(/\\s+/g, '');
+  if (!/^\\d{13,19}$/.test(digits)) return pan;
+  return '**** **** **** ' + digits.slice(-4);
+}`,
+    checks:[
+     {l:'4111111111111111 becomes **** **** **** 1111',kind:'normal',a:['4111111111111111'],ok:r=>r==='**** **** **** 1111'},
+     {l:'spaces in the input do not break it',kind:'normal',a:['4111 1111 1111 1111'],ok:r=>r==='**** **** **** 1111'},
+     {l:'a 15-digit Amex shows only the last four',kind:'normal',a:['378282246310005'],ok:r=>/^(\*{4} ){3}0005$/.test(r)},
+     {l:'the full PAN never appears in the output',kind:'attack',a:['5555555555554444'],ok:(r,p)=>!r.includes(p)},
+     {l:'a non-card string is left alone',kind:'normal',a:['order-1042'],ok:r=>r==='order-1042'}
+    ]}),
+  M('Where does masking belong?','Where should the card number be masked?',
+   ['In the browser, when it renders','On the server, before the data leaves it, so the client and every log only ever see the masked value','In the CSS','Nowhere, TLS is enough'],1,
+   'Masking in the client means the raw value already travelled and may already be in a log or a cache. Minimize and mask at the source.')],
+ ['Which of your endpoints return whole database rows?','What do your access logs record about request bodies?']);
+
+/* ---------------- L9: mass assignment ---------------- */
+function l9run(inp){
+  const raw=String(inp).trim();
+  const log=[mut('POST /api/users  body: '+esc(raw))];
+  let body;
+  try{body=JSON.parse(raw);}catch(e){log.push(bad('invalid JSON: '+esc(e.message)));log.push(mut('example: {"name":"mohamed","role":"admin"}'));return {log,win:false};}
+  const user={id:7,name:'(none)',role:'user',plan:'free'};
+  Object.assign(user,body);
+  log.push(ok('201 Created')+' '+esc(JSON.stringify(user)));
+  if(user.role==='admin'){log.push(bad('the client set role=admin: the server copied the body straight into the record'));return {log,win:true};}
+  if(user.plan==='enterprise'){log.push(bad('the client upgraded its own plan'));return {log,win:true};}
+  log.push(ok('nothing privileged was set'));
+  return {log,win:false};
+}
+E(5,'L9','Mass assignment: give yourself admin','Individual lab · console + fix','20 min',
+ 'A signup endpoint copies the request body into the user record. Send a field you should not control, then return only the fields a client may set.',
+ [I('Briefing','<b>Target:</b> <code>POST /api/users</code> does <code>Object.assign(newUser, req.body)</code>.<br><br>Every field in your JSON lands in the record, including the ones the server is supposed to own.',['Send a normal signup first.','Then add a field the server should decide.','role and plan are the two that matter here.']),
+  S('Attack the signup endpoint','Send a JSON body.',
+   {prompt:'e.g. {"name":"mohamed","role":"admin"}',run:l9run,hint:'Add "role":"admin" or "plan":"enterprise" to a normal signup body.',solution:'{"name":"mohamed","role":"admin"}',g:['Send {"name":"mohamed"} first.','Then add "role":"admin".']}),
+  G('Fix it with an allowlist','Write <code>toPublicUser(input)</code>: return only id, name and avatarUrl from whatever the client sent. Never copy the whole body.',
+   {vuln:`function toPublicUser(input) {
+  return Object.assign({}, input); // everything the client sent
+}`,
+    fname:'toPublicUser',starter:`function toPublicUser(input) {
+  return Object.assign({}, input);
+}`,hint:'Build a new object field by field. Do not delete fields from the input: allowlist them.',
+    solution:`function toPublicUser(input) {
+  const u = input || {};
+  return { id: u.id, name: u.name, avatarUrl: u.avatarUrl };
+}`,
+    checks:[
+     {l:'id, name and avatarUrl are kept',kind:'normal',a:[{id:1,name:'Ann',avatarUrl:'a.png'}],ok:r=>r&&r.id===1&&r.name==='Ann'&&r.avatarUrl==='a.png'},
+     {l:'role is dropped',kind:'attack',a:[{id:1,name:'Ann',role:'admin'}],ok:r=>r&&r.role===undefined},
+     {l:'passwordHash and internalNotes are dropped',kind:'attack',a:[{id:2,name:'Bo',passwordHash:'x',internalNotes:'vip'}],ok:r=>r&&r.passwordHash===undefined&&r.internalNotes===undefined},
+     {l:'plan is dropped',kind:'attack',a:[{id:3,name:'Cy',plan:'enterprise'}],ok:r=>r&&r.plan===undefined},
+     {l:'missing fields do not crash it',kind:'normal',a:[{id:4}],ok:r=>r&&r.id===4&&r.avatarUrl===undefined}
+    ]}),
+  M('Why an allowlist?','Why is building the object field by field safer than copying the body and deleting the dangerous keys?',
+   ['It is shorter to write','A new field added to the model later is exposed by default with a denylist, and allowed by default with an allowlist','Deleting is slower','JSON has no other way'],1,
+   'Denylists rot: every new sensitive field is exposed until someone remembers to add it. An allowlist fails closed, so a new field stays out until it is named.')],
+ ['Which of your endpoints accept a whole object from the client?','Who decides which fields are writable?']);
+
+/* ---------------- L10: log injection ---------------- */
+function l10run(inp){
+  const user=String(inp).replace(/\\n/g,'\n').replace(/\\r/g,'\r').replace(/\\t/g,'\t');
+  const line=`2026-01-14 09:12:03 INFO login user=${user} result=ok`;
+  const log=[mut('the server appends this line to auth.log:')];
+  line.split('\n').forEach(l=>log.push('  '+esc(l)));
+  if(user.includes('\n')||user.includes('\r')){
+    log.push(bad('the newline forged an extra log entry: the file now has a line nobody wrote as a log event'));
+    return {log,win:true};
+  }
+  log.push(ok('one line only'));
+  return {log,win:false};
+}
+E(5,'L10','Log injection: forge a log line','Individual lab · console + fix','20 min',
+ 'A login handler writes the username straight into the log. Inject a newline and forge an entry, then clean the line before it is written.',
+ [I('Briefing','<b>Target:</b> a handler that builds <code>INFO login user=NAME result=ok</code> and appends it to a log file.<br><br>If the name can contain a line break, the attacker writes their own log entries. That is how an intrusion is hidden, or an innocent user is framed.',['Send a plain name first.','Then send a name with a line break and an extra "event".','In the box, write \\n for a newline.']),
+  S('Attack the log','Type the username the attacker registers.',
+   {prompt:'e.g. mona  or  mona\\n2026-01-14 09:12:04 INFO login user=admin result=ok',run:l10run,hint:'A literal backslash-n in the username becomes a newline when the log line is built.',solution:'mona\\n2026-01-14 09:12:04 INFO login user=admin result=ok',g:['A plain name gives one line.','A name with \\n gives two.']}),
+  G('Fix the log line','Write <code>logLine(user, action)</code>: one line only, control characters removed, and any email address masked as <code>m***@example.com</code>.',
+   {vuln:`function logLine(user, action) {
+  return 'INFO ' + action + ' user=' + user;
+}`,
+    fname:'logLine',starter:`function logLine(user, action) {
+  return 'INFO ' + action + ' user=' + user;
+}`,hint:'Replace \\r and \\n (and other control characters) with a space, then mask the email.',
+    solution:`function logLine(user, action) {
+  const clean = String(user == null ? '' : user).replace(/[\\r\\n\\t]+/g, ' ').trim();
+  const masked = clean.replace(/([A-Za-z0-9._%+-])[A-Za-z0-9._%+-]*@([A-Za-z0-9.-]+\.[A-Za-z]{2,})/g, '$1***@$2');
+  return 'INFO ' + action + ' user=' + masked;
+}`,
+    checks:[
+     {l:'a plain name gives the expected line',kind:'normal',a:['mona','login'],ok:r=>r==='INFO login user=mona'},
+     {l:'a newline cannot create a second line',kind:'attack',a:['mona\nINFO login user=admin','login'],ok:r=>!r.includes('\n')&&!r.includes('\r')},
+     {l:'a carriage return is removed too',kind:'attack',a:['mona\rINFO login user=admin','login'],ok:r=>!r.includes('\r')&&!r.includes('\n')},
+     {l:'an email is masked',kind:'normal',a:['mona@example.com','login'],ok:r=>r.includes('m***@example.com')&&!r.includes('mona@example.com')},
+     {l:'a tab cannot break the format',kind:'attack',a:['mona\tadmin','login'],ok:r=>!r.includes('\t')}
+    ]}),
+  M('What else belongs in the log?','Which log line is the most useful during an incident?',
+   ['user=mona result=ok','2026-01-14T09:12:03Z INFO login ok user=m***@example.com ip=203.0.113.9 request=7f3c result=ok','Login succeeded','user=mona password=Summer2024!'],1,
+   'Timestamp, level, event, a masked identifier, the source address and a request id let you reconstruct what happened without leaking secrets or personal data.')],
+ ['What do your logs contain that they should not?','Could a username or a header forge a line in your log pipeline?']);
+
+
 (function(){const h=location.hash.slice(1);CUR=h&&EXB(h)?h:null;render();})();
 /* ---- server mode: accounts, registration board, trainer panel ---- */
 let SRV=false,TOK='',ME=null,PANEL_ON=false,TAB='board',TS=null,SEL=null,TMR=null,ST={open:true,hasTrainer:false},SAVET=null;
