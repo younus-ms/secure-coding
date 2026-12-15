@@ -1,5 +1,42 @@
 # SecureCode Studio — سجل التغييرات / Changelog
 
+## 1.0.3 — «الباسورد مش بيتخزن» كانت شاشة الدخول / "the password does not stick" was the sign-in screen
+
+**اللي كان:** بعد إنشاء حساب المدرب، لو قفلت المتصفح وفتحته تاني بتظهر شاشة «Sign in»
+وفيها خانة Username، ومافيش حاجة بتقول إن اسم المستخدم لازم يكون trainer. اللي بيكتب
+اسمه (أو admin) بياخد «Wrong username or password» كل مرة، فيبدو إن الباسورد مش
+اتحفظ. الباسورد كان محفوظ فعلاً في كل الحالات اللي اتجربت.
+
+**What happened:** after the trainer account was created, closing the browser and coming
+back showed the "Sign in" screen with a Username field, and nothing on it said the
+username has to be `trainer`. Anyone who typed their own name (or admin) got "Wrong
+username or password" every time, which looks exactly like a password that was never
+saved. The password was in fact stored in every case tested.
+
+**اللي اتعمل / What was done:**
+- شاشة الدخول بقت بتقول صريح: «Trainer: the username is trainer, not your name» ومعاها
+  زر «Sign in as trainer» بيملا الخانة.
+- السيرفر بقى يقبل اسم المدرب نفسه كبديل عن trainer بنفس الباسورد.
+- رسالة الخطأ بقت بتوضّح مين يدخل بإيه.
+- إصدار النسخة ظاهر على شاشة الدخول، وفي الشريط الجانبي، وفي لوحة المدرب مع مسار
+  ملف البيانات — صورة واحدة بقت كافية لتحديد النسخة والملف.
+- السيرفر بيقول وقت التشغيل هل مجلد البيانات قابل للكتابة، وبيطبع اسم حساب المدرب لو
+  موجود (وده اللي بيفرّق بين «مش محفوظ» و«بتدخل غلط»).
+- `doctor.js` جديد: أمر واحد يطبع الإصدار، مسار الملف، صلاحية الكتابة، محتوى الملف،
+  وهل في نسخة تانية شغالة على نفس المنفذ.
+- الزيب مابقاش فيه `data/db.json` خالص: مجلد البيانات بيتعمل أول تشغيل. كده فك الضغط
+  فوق نسخة قديمة ما بيمسحش حساب المدرب ولا بيانات المتدربين.
+  / The ZIP no longer contains `data/db.json` at all; the data folder is created on
+  first run, so extracting over an older copy cannot wipe the trainer account or
+  trainee data.
+- START-SERVER.txt: رقم الإصدار القديم (1.0.1) اتصلح، واتضاف شرح الدخول و doctor.js.
+
+**التحقق / Verified:** في Chrome حقيقي على نسخة مستخرجة من جديد: إنشاء الحساب، قفل
+التبويب، الدخول بالاسم (بقى بينجح)، الدخول بـ trainer، إعادة تشغيل السيرفر والدخول تاني،
+وتسجيل متدرب ودخوله. و doctor.js اتجرب على مجلد جديد، على مجلد فيه حساب، وعلى مجلد
+غير قابل للكتابة.
+
+
 ## 1.0.2 — رجوع المعامل الفردية / the Individual Labs are back
 
 **اللي كان:** النسخة اللي اتسلّمت في 13 ديسمبر (1.0.0) فيها 31 تمرين و113 خطوة. نسخة 25 نوفمبر
