@@ -112,7 +112,9 @@ Ten solo labs (L1–L10): the trainee attacks a deliberately weak target from a 
 
 - أول تشغيل: افتح `http://localhost:4000` من نفس جهاز السيرفر واعمل حساب المدرب (اسم المستخدم `trainer`). الحساب بيتعمل من الجهاز ده بس، فمتدرب على الشبكة ما يقدرش يحجزه.
 - تغيير كلمة السر وإنت داخل: زر «Change password» في الشريط الجانبي.
+- الدخول بعد كده: اسم المستخدم `trainer` (بالحروف الإنجليزية)، مش اسمك. لو كتبت اسم المدرب نفسه السيرفر بيقبله برضه بنفس كلمة السر.
 - نسيت كلمة السر: أوقف السيرفر واعمل `node reset-trainer.js`، وبعدين اعمل الحساب من جديد.
+- لو حصلت مشكلة: `node doctor.js` من مجلد البرنامج بيقول إصدار النسخة، مسار ملف البيانات، هل المجلد قابل للكتابة، هل الحساب محفوظ، وهل في نسخة تانية شغالة على نفس المنفذ.
 - `data/db.json` فيه الحسابات والجلسات: ما تشاركوش مع حد.
 
 </div>
@@ -121,7 +123,9 @@ Ten solo labs (L1–L10): the trainee attacks a deliberately weak target from a 
 
 - First run: open `http://localhost:4000` on the machine running the server and create the trainer account (the username is always `trainer`). Only that machine can create it, so a trainee on the network cannot claim it.
 - To change the password while signed in, use **Change password** in the sidebar.
+- Signing in later: the username is `trainer`, not your own name. Typing the trainer's name is accepted too, with the same password.
 - Forgot the password: stop the server, run `node reset-trainer.js`, then create the account again.
+- When something looks wrong: `node doctor.js` in the program folder prints the build version, the data file path, whether the folder is writable, whether the trainer account is saved, and whether another copy is running on the same port.
 - `data/db.json` holds the accounts and login sessions: do not share it.
 
 ## Tech stack
