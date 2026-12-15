@@ -4,6 +4,8 @@ const http = require('http'), fs = require('fs'), path = require('path'), os = r
 const HOST = process.env.HOST || '0.0.0.0';
 const PORT = parseInt(process.env.PORT || '4000', 10);
 const DATA = process.env.DATA_FILE || path.join(__dirname, 'data', 'db.json');
+let VERSION = '1.0.3';
+try { VERSION = require('./package.json').version || VERSION; } catch (e) { /* keep the default */ }
 const SESSION_MS = 7 * 24 * 3600 * 1000;
 const WINDOW_MS = 60000;
 const ALLOW_REMOTE_SETUP = process.env.ALLOW_REMOTE_SETUP === '1';
@@ -85,7 +87,13 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && (url === '/' || url === '/index.html')) { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); return res.end(HTML()); }
     if (!url.startsWith('/api/')) { res.writeHead(404); return res.end('Not found'); }
     const me = who(req);
-    if (url === '/api/status' && req.method === 'GET') return send(res, 200, { server: true, hasTrainer: !!DB.trainer, open: DB.settings.open, me: me ? (me.role === 'trainer' ? { role: 'trainer', name: me.name } : { role: 'trainee', ...mine(me.u) }) : null });
+    if (url === '/api/status' && req.method === 'GET') {
+      const out = { server: true, version: VERSION, hasTrainer: !!DB.trainer, open: DB.settings.open, me: null };
+      // The data file path is shown to the signed-in trainer only: it is what a
+      // support question needs, and it tells nobody else where the file lives.
+      if (me) out.me = me.role === 'trainer' ? { role: 'trainer', name: me.name, version: VERSION, dataFile: DATA } : { role: 'trainee', ...mine(me.u) };
+      return send(res, 200, out);
+    }
     const b = req.method === 'POST' ? await body(req) : {};
     if (url === '/api/setup' && req.method === 'POST') {
       if (DB.trainer) return send(res, 403, { error: 'A trainer account already exists. If you do not know its password: stop the server, run "node reset-trainer.js", then start it again.' });
@@ -106,14 +114,21 @@ const server = http.createServer(async (req, res) => {
       const u = mkUser(name, username, pw); u.last = Date.now(); DB.users.push(u); const token = newSession(u.id); save(); return send(res, 200, { token });
     }
     if (url === '/api/login' && req.method === 'POST') {
-      const username = clean(b.username, 24).toLowerCase(), pw = String(b.password || '');
-      const key = ip + '|' + username;
+      const rawUser = clean(b.username, 60).toLowerCase(), pw = String(b.password || '');
+      const username = rawUser.slice(0, 24);
+      const key = ip + '|' + rawUser;
       if (over(fails, key, 8) || over(ipFails, ip, 40)) return send(res, 429, { error: 'Too many attempts. Wait a minute.' });
-      if (username === 'trainer' && DB.trainer) {
-        if (safeEq(hashPw(pw, DB.trainer.salt), DB.trainer.hash)) { okLogin(key, ip); const token = newSession('trainer'); save(); return send(res, 200, { token }); }
-      } else { const u = DB.users.find(x => x.username === username); if (u && safeEq(hashPw(pw, u.salt), u.hash)) { okLogin(key, ip); u.last = Date.now(); const token = newSession(u.id); save(); return send(res, 200, { token }); } }
+      // The trainer signs in with the username "trainer". Typing the trainer's own
+      // name is accepted as well, because that is the mistake people make when they
+      // come back to a server they set up once.
+      const trainerName = DB.trainer ? clean(DB.trainer.name, 60).toLowerCase() : '';
+      if (DB.trainer && (rawUser === 'trainer' || rawUser === trainerName) && safeEq(hashPw(pw, DB.trainer.salt), DB.trainer.hash)) {
+        okLogin(key, ip); const token = newSession('trainer'); save(); return send(res, 200, { token });
+      }
+      const u = DB.users.find(x => x.username === username);
+      if (u && safeEq(hashPw(pw, u.salt), u.hash)) { okLogin(key, ip); u.last = Date.now(); const token = newSession(u.id); save(); return send(res, 200, { token }); }
       bump(fails, key, 2000); bump(ipFails, ip, 2000);
-      return send(res, 401, { error: 'Wrong username or password.' });
+      return send(res, 401, { error: 'Wrong username or password. The trainer signs in with the username "trainer"; trainees use the username they registered.' });
     }
     if (!me) return send(res, 401, { error: 'Please sign in.' });
     if (url === '/api/logout') { delete DB.sessions[tokenOf(req)]; save(); return send(res, 200, { ok: 1 }); }
@@ -178,11 +193,22 @@ const server = http.createServer(async (req, res) => {
 });
 pruneSessions();
 server.listen(PORT, HOST, () => {
-  console.log('\n  SecureCode Studio server is running.');
+  console.log('\n  SecureCode Studio server ' + VERSION + ' is running.');
   console.log('  This computer:  http://localhost:' + PORT);
   if (HOST === '0.0.0.0') for (const l of Object.values(os.networkInterfaces())) for (const a of l || []) if (a.family === 'IPv4' && !a.internal) console.log('  Trainees (same network):  http://' + a.address + ':' + PORT);
   console.log('  Data file: ' + DATA);
+  // Say up front whether accounts can be saved here. Without this the first
+  // symptom of a read-only folder is "the password does not stick".
+  try {
+    const dir = path.dirname(DATA);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.accessSync(dir, fs.constants.W_OK);
+    console.log('  Data folder: writable');
+  } catch (e) {
+    console.error('  Data folder: NOT WRITABLE — ' + e.message);
+    console.error('  Accounts cannot be saved there. Move the whole folder somewhere you own (for example under your user folder) and start it again.');
+  }
   if (!DB.trainer) console.log('\n  No trainer account yet. Open http://localhost:' + PORT + '/ on this computer and create it.');
-  else console.log('\n  Trainer account: "' + DB.trainer.name + '". Forgot the password? Stop the server and run: node reset-trainer.js');
+  else console.log('\n  Trainer account: "' + DB.trainer.name + '" (sign in with the username trainer). Forgot the password? Stop the server and run: node reset-trainer.js');
   console.log('');
 });
