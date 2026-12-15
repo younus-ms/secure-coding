@@ -981,11 +981,12 @@ function authUI(mode){
  ${setup?'<div class="mut" style="font-size:13px;margin-bottom:10px">First run: whoever creates this account is the trainer. It is created once. The username is always <b>trainer</b>.</div>':''}
  ${mode!=='login'?`<label>Full name</label><input id="a_name" autocomplete="name">`:''}
  ${mode==='reg'?`<label>Username (letters, digits, . _ -)</label><input id="a_user" autocomplete="username">`:''}
- ${mode==='login'?`<label>Username</label><input id="a_user" autocomplete="username">`:''}
+ ${mode==='login'?`<label>Username</label><input id="a_user" autocomplete="username">${ST.hasTrainer?'<div class="mut" style="font-size:12.5px;margin:-2px 0 10px">Trainer: the username is <b>trainer</b>, not your name. <button class="b o" style="padding:2px 9px;font-size:12px" onclick="asTrainer()">Sign in as trainer</button></div>':''}`:''}
  <label>Password (6+ characters)</label><input id="a_pw" type="password" autocomplete="${mode==='login'?'current-password':'new-password'}" onkeydown="if(event.key==='Enter')authGo('${mode}')">
- <div class="err" id="a_err"></div><button class="b" style="width:100%" onclick="authGo('${mode}')">${t}</button>
- ${setup?'':mode==='login'?`<div class="row" style="justify-content:center">${ST.open?`<button class="b o" onclick="authUI('reg')">New trainee? Register</button>`:'<span class="mut" style="font-size:13px">Registration is closed. Ask your trainer.</span>'}</div><div class="mut" style="font-size:12px;text-align:center;margin-top:8px">Lost the trainer password? On the computer running the server, stop it and run: <b>node reset-trainer.js</b></div>`:`<div class="row" style="justify-content:center"><button class="b o" onclick="authUI('login')">Already registered? Sign in</button></div>`}</div>`;
+ <div class="err" id="a_err"></div><button class="b" style="width:100%" onclick="authGo('${mode}')">${t}</button> ${setup?'':mode==='login'?`<div class="row" style="justify-content:center">${ST.open?`<button class="b o" onclick="authUI('reg')">New trainee? Register</button>`:'<span class="mut" style="font-size:13px">Registration is closed. Ask your trainer.</span>'}</div><div class="mut" style="font-size:12px;text-align:center;margin-top:8px">Lost the trainer password? On the computer running the server, stop it and run: <b>node reset-trainer.js</b></div>`:`<div class="row" style="justify-content:center"><button class="b o" onclick="authUI('login')">Already registered? Sign in</button></div>`}
+ <div class="mut" style="font-size:11.5px;text-align:center;margin-top:10px">Server build ${esc(ST.version||'?')}</div></div>`;
  const f=el.querySelector('input');if(f)f.focus();}
+function asTrainer(){const u=document.getElementById('a_user'),p=document.getElementById('a_pw');if(u)u.value='trainer';if(p)p.focus();}
 function authGo(mode){const v=i=>(document.getElementById(i)||{}).value||'';const err=m=>{document.getElementById('a_err').textContent=m;};
  const path={setup:'/api/setup',login:'/api/login',reg:'/api/register'}[mode];
  const body={name:v('a_name'),username:mode==='setup'?'trainer':v('a_user'),password:v('a_pw')};
@@ -1000,7 +1001,7 @@ function logout(){clearInterval(TMR);api('/api/logout',{}).catch(()=>{}).then(()
 const _nav=nav,_side=side,_main=main;
 nav=function(id){PANEL_ON=false;_nav(id);};
 side=function(){_side();if(!SRV||!ME)return;const fb=ME.role==='trainee'&&ME.overall&&(ME.overall.score!=null||ME.overall.comment)?`<div class="fb nt" style="font-size:12.5px"><b>Trainer evaluation</b>${ME.overall.score!=null?`<br>Score: <b>${ME.overall.score}/100</b>`:''}${ME.overall.comment?`<br>${esc(ME.overall.comment)}`:''}</div>`:'';
- const h=`<div class="ov"><b>${esc(ME.name)}</b><div class="mut" style="font-size:12px">${ME.role==='trainer'?'Trainer':'Trainee'}</div><div class="row">${ME.role==='trainer'?`<button class="b" onclick="openPanel()">Trainer panel</button><button class="b o" onclick="chpw()">Change password</button>`:''}<button class="b o" onclick="logout()">Sign out</button></div>${fb}</div>`;
+ const h=`<div class="ov"><b>${esc(ME.name)}</b><div class="mut" style="font-size:12px">${ME.role==='trainer'?'Trainer'+(ME.version?' · v'+esc(ME.version):''):'Trainee'}</div><div class="row">${ME.role==='trainer'?`<button class="b" onclick="openPanel()">Trainer panel</button><button class="b o" onclick="chpw()">Change password</button>`:''}<button class="b o" onclick="logout()">Sign out</button></div>${fb}</div>`;
  document.getElementById('side').insertAdjacentHTML('afterbegin',h);};
 main=function(){const m=document.getElementById('main');if(SRV&&ME&&ME.role==='trainer'&&PANEL_ON){m.style.maxWidth='none';return panel();}m.style.maxWidth='';_main();
  if(SRV&&ME&&ME.role==='trainee'&&CUR&&ME.evals&&ME.evals[CUR]){const v=ME.evals[CUR];m.insertAdjacentHTML('afterbegin',`<div class="fb nt" style="margin:0 0 14px"><b>Trainer feedback on this exercise</b>${v.score!=null?` · score <b>${v.score}/100</b>`:''}${v.comment?`<br>${esc(v.comment)}`:''}</div>`);}};
@@ -1014,7 +1015,7 @@ function tab(t){TAB=t;if(t==='eval'&&!SEL&&TS&&TS.users[0])SEL=TS.users[0].id;lo
 function panel(){
  const m=document.getElementById('main');
  if(!TS){m.innerHTML='<div class="hero"><h1>Trainer panel</h1><div class="mut">Loading…</div></div>';return;}
- const us=TS.users;let h=`<div class="hero"><h1>Trainer panel</h1><div>Registration board, progress tracking and evaluation for every trainee.</div></div>
+ const us=TS.users;let h=`<div class="hero"><h1>Trainer panel</h1><div>Registration board, progress tracking and evaluation for every trainee.</div><div class="mut" style="font-size:12px;margin-top:6px">Server build <b>${esc(ME.version||ST.version||'?')}</b>${ME.dataFile?' · data file: <span class="mono">'+esc(ME.dataFile)+'</span>':''}</div></div>
  <div class="tabs">${[['board','Registration board'],['matrix','Progress matrix'],['eval','Evaluate'],['att','Attendance']].map(x=>`<button class="${TAB===x[0]?'on':''}" onclick="tab('${x[0]}')">${x[1]}</button>`).join('')}<button class="b o" style="margin-left:auto" onclick="loadT(()=>render())">↻ Refresh</button><button class="b g" onclick="csv()">⬇ Export CSV</button></div>`;
  if(TAB==='board')h+=tBoard(us);else if(TAB==='matrix')h+=tMatrix(us);else if(TAB==='eval')h+=tEval(us);else h+=tAtt(us);
  m.innerHTML=h;}
