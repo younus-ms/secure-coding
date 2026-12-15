@@ -1,5 +1,5 @@
 SecureCode Studio — نسخة الخادم / Server build
-الإصدار / Version: 1.0.1
+الإصدار / Version: 1.0.3
 =====================================================
 
 التشغيل / Run:
@@ -26,6 +26,19 @@ SecureCode Studio — نسخة الخادم / Server build
   trainee on the network cannot claim it first. To allow another machine:
   ALLOW_REMOTE_SETUP=1 node server.js
 
+- الدخول بعد كده: اسم المستخدم دايمًا trainer (بالحروف الإنجليزية). لو كتبت اسمك
+  بدل trainer، السيرفر بيقبله كمان بنفس الباسورد.
+  / Signing in later: the username is always trainer. Typing the trainer's own
+  name is accepted too, with the same password.
+
+- فحص سريع لأي مشكلة: من هذا المجلد
+    node doctor.js
+  بيقول إصدار النسخة، مسار ملف البيانات، هل المجلد قابل للكتابة، هل الحساب محفوظ،
+  وهل في نسخة تانية شغالة على نفس المنفذ.
+  / A one-command check: node doctor.js — it prints the build version, the data
+  file path, whether the folder is writable, whether the trainer account is
+  saved, and whether another copy is running on the same port.
+
 - نسيت كلمة السر؟ أوقف السيرفر (Ctrl+C) وبعدين:
     node reset-trainer.js
   شغّل السيرفر تاني واعمل الحساب من جديد. المتدربين وبياناتهم ما بتتأثرش.
@@ -50,6 +63,13 @@ SecureCode Studio — نسخة الخادم / Server build
 
 - خد نسخة احتياطية من data/db.json قبل أي تحديث.
   / Back up data/db.json before updating.
+
+- التحديث لإصدار جديد: فك الضغط في فولدر جديد، وبعدين انقل ملف data/db.json القديم
+  مكانه في الفولدر الجديد (أو شغّل السيرفر الجديد في نفس الفولدر — الزيب مافيهوش
+  data/db.json فمش هيمسح حاجة).
+  / Updating to a newer build: extract into a new folder, then copy your old
+  data/db.json into it (or run the new server.js in the same folder — the ZIP
+  contains no data/db.json, so it cannot overwrite anything).
 
 - السيرفر بيشتغل على HTTP عادي. على شبكة مش موثوقة، شغّله على جهازك أو
   حطّه ورا HTTPS.
